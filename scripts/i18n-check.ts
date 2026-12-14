@@ -3,10 +3,12 @@
 // Fails when a committed GT catalog drifts from the source: `gt generate --check` would write a
 // different en.json, or a locale catalog's keys differ from en.json. Needs no GT credentials or network.
 import * as NodeChildProcess from "node:child_process";
+import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-const APPS = ["apps/web", "apps/mobile", "apps/desktop"];
 const root = NodePath.resolve(import.meta.dirname, "..");
+const APPS = ["apps/web", "apps/desktop"];
+if (NodeFS.existsSync(NodePath.join(root, "apps/mobile/package.json"))) APPS.push("apps/mobile");
 let failed = false;
 
 for (const app of APPS) {

@@ -7,7 +7,9 @@ import { expect, it } from "vite-plus/test";
 import { cacheKey, seedPreparedCache } from "./server-compile-cache.ts";
 
 it.each([
-  { platform: "linux", hostArch: "x64", arch: 3, reason: "unexecutable target linux/arm64" },
+  { platform: "linux", hostArch: "x64", arch: 3, reason: "cross-compiled target linux/arm64" },
+  { platform: "win32", hostArch: "x64", arch: 1, reason: "Windows installer cache" },
+  { platform: "darwin", hostArch: "arm64", arch: 1, reason: "cross-compiled target darwin/x64" },
   { platform: "darwin", hostArch: "arm64", arch: 3, reason: "untrusted bundle", untrusted: true },
 ])(
   "skips cache generation for $reason",
@@ -34,12 +36,11 @@ it.each([
   },
 );
 
-// macOS runs on an ARM64 host to exercise the Rosetta build-host check.
 it.each([
   {
     platform: "darwin",
     hostArch: "arm64",
-    arch: 1,
+    arch: 3,
     resources: "Fixture.app/Contents/Resources",
     executable: "Fixture.app/Contents/MacOS/Fixture",
   },

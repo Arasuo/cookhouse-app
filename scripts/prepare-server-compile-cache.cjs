@@ -15,6 +15,11 @@ module.exports = async ({ appOutDir, electronPlatformName, arch, packager }) => 
     console.log("[server-compile-cache] Skipping untrusted bundle");
     return;
   }
+  // The NSIS file budget leaves no room for one optional cache file per server module.
+  if (electronPlatformName === "win32") {
+    console.log("[server-compile-cache] Skipping Windows installer cache");
+    return;
+  }
   const targetArch = ["ia32", "x64", "armv7l", "arm64", "universal"][arch];
   if (electronPlatformName !== process.platform || targetArch !== process.arch) {
     console.log(
@@ -30,10 +35,7 @@ module.exports = async ({ appOutDir, electronPlatformName, arch, packager }) => 
   const executable =
     electronPlatformName === "darwin"
       ? path.join(appOutDir, `${product}.app`, "Contents", "MacOS", product)
-      : path.join(
-          appOutDir,
-          electronPlatformName === "win32" ? `${product}.exe` : packager.executableName,
-        );
+      : path.join(appOutDir, packager.executableName);
   const helper = path.join(
     resources,
     "app.asar",
