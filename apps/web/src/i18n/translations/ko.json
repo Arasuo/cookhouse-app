@@ -12637,7 +12637,7 @@
   "4591b4cd227d043e": "설치됨 · 다음 차례",
   "0275eb1124b6ad4a": "다음 차례",
   "8fb6fe8b4997d3ac": "Requires a terminal on this computer",
-  "084858a0740edd54": "ChatGPT or an OpenAI API key",
+  "a875ca0320fde4a2": "ChatGPT 계정",
   "ac48b4b04d3e1239": "Claude subscription or Anthropic Console",
   "03061f8b23d9e122": "Google 계정",
   "8eacea665a81477b": "설정 안 됨",
@@ -15651,7 +15651,6 @@
     },
     " 사용"
   ],
-  "a875ca0320fde4a2": "ChatGPT 계정",
   "96e0b0d8c9ffbc58": "로그인을 준비하는 중입니다.",
   "94906bc2c1703d86": "Codex 설정에 실패했습니다. 다시 시도하세요.",
   "e063e74c0a8849b2": "ChatGPT 로그인을 완료할 수 없습니다. 다시 시도하세요.",

@@ -15,6 +15,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { cdp, page, userEvent } from "vite-plus/test/browser";
 
 import { AppRoot } from "~/AppRoot";
+import "~/index.css";
 // The route loads ChatView lazily, and its first transform (React Compiler over ~4k lines)
 // takes 6-11s; importing it here keeps that out of the test's timeout.
 import "~/components/ChatView";
@@ -324,6 +325,7 @@ it.each(["image only", "text with an image"] as const)(
 it.each(["new", "existing"] as const)(
   "Enter while an image compresses shows a cancellable banner, cancels on edit or Esc, and still sends after leaving a %s thread",
   async (kind) => {
+    await page.viewport(1400, 900);
     const thread = threadWithHistory(`upload-wait-${kind}`, 1);
     const other = threadWithHistory(`upload-wait-other-${kind}`, 1);
     using _environment = installFakeEnvironment(kind === "existing" ? [thread, other] : [other], {
@@ -430,6 +432,7 @@ it("a file picked after the phone composer collapses still attaches", async () =
   using _uploads = acceptAttachmentUploads();
   const editor = page.getByTestId("composer-editor");
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
+  await page.getByRole("button", { name: "Expand composer" }).click();
   await userEvent.click(editor);
   await expect.element(page.getByRole("button", { name: "Attach files" })).toBeVisible();
   const input = document.querySelector<HTMLInputElement>(
@@ -445,6 +448,8 @@ it("a file picked after the phone composer collapses still attaches", async () =
   input!.files = files.files;
   input!.dispatchEvent(new Event("change", { bubbles: true }));
 
+  await expect.element(page.getByRole("button", { name: "Preview picked.png" })).toBeVisible();
+  await page.getByRole("button", { name: "Expand composer" }).click();
   await expect.element(page.getByRole("img", { name: "picked.png" })).toBeVisible();
 });
 
@@ -529,6 +534,7 @@ it("a draft opened with a pull request chip starts with the caret after the chip
 });
 
 it("a rejected send leaves the timeline when a new draft was typed meanwhile", async () => {
+  await page.viewport(1400, 900);
   const thread = threadWithHistory("rejected-send", 1);
   using _environment = installFakeEnvironment([thread], {
     acceptCommands: true,
@@ -565,6 +571,7 @@ it("a rejected send leaves the timeline when a new draft was typed meanwhile", a
 });
 
 it("Enter on an empty prompt resumes an interrupted thread", async () => {
+  await page.viewport(1400, 900);
   const history = threadWithHistory("interrupted", 1);
   const interruptedRun = { ...history.runs[0]!, status: "interrupted" as const };
   const thread = { ...history, runs: [interruptedRun] };

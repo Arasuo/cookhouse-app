@@ -12386,7 +12386,7 @@
   "4591b4cd227d043e": "已安装 · 下一个",
   "0275eb1124b6ad4a": "下一个",
   "8fb6fe8b4997d3ac": "Requires a terminal on this computer",
-  "084858a0740edd54": "ChatGPT or an OpenAI API key",
+  "a875ca0320fde4a2": "ChatGPT 账户",
   "ac48b4b04d3e1239": "Claude subscription or Anthropic Console",
   "03061f8b23d9e122": "Google 账户",
   "8eacea665a81477b": "未设置",
@@ -15392,7 +15392,6 @@
       "v": "v"
     }
   ],
-  "a875ca0320fde4a2": "ChatGPT 账户",
   "96e0b0d8c9ffbc58": "正在准备登录。",
   "94906bc2c1703d86": "Codex 设置失败。请重试。",
   "e063e74c0a8849b2": "无法完成 ChatGPT 登录。请重试。",

@@ -95,7 +95,7 @@ export function AddEnvironmentDialog({
   readonly onErrorChange: (error: string | null) => void;
 }) {
   const gt = useGT();
-  const desktopBridge = window.desktopBridge;
+  const desktopBridge = import.meta.env.DEV ? window.desktopBridge : undefined;
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   const connectPairing = useAtomCommand(connectPairingAtom, { reportFailure: false });
   const connectSshEnvironment = useAtomCommand(connectSshEnvironmentAtom, {

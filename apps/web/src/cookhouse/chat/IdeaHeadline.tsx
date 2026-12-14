@@ -76,11 +76,11 @@ export function IdeaHeadline({
         <T>What do you want to build?</T>
       </h1>
       <div className="pointer-events-auto flex w-full flex-wrap items-center justify-center gap-2.5">
+        {children}
         <KitchenButton kind="secondary" aria-haspopup="dialog" onClick={onNewProject}>
           <FolderPlusIcon aria-hidden="true" />
           {gt`New project`}
         </KitchenButton>
-        {children}
       </div>
     </div>
   );

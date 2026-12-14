@@ -1211,6 +1211,13 @@ export type XcodeGitLocator = (env: NodeJS.ProcessEnv) => string | undefined;
 // xcrun honors DEVELOPER_DIR and the `xcode-select` choice, as the shim does.
 function locateXcodeGitWithXcrun(env: NodeJS.ProcessEnv): string | undefined {
   try {
+    if (!env.DEVELOPER_DIR) {
+      NodeChildProcess.execFileSync("/usr/bin/xcode-select", ["-p"], {
+        env,
+        timeout: 5_000,
+        stdio: "ignore",
+      });
+    }
     const located = NodeChildProcess.execFileSync("/usr/bin/xcrun", ["--find", "git"], {
       encoding: "utf8",
       env,
@@ -1229,10 +1236,12 @@ export const XcodeGitLocation = Context.Reference<XcodeGitLocator>(
 );
 
 const MACOS_GIT_SHIM = "/usr/bin/git";
+const MACOS_COMMAND_LINE_GIT = "/Library/Developer/CommandLineTools/usr/bin/git";
 
 /**
  * Skip the xcrun shim's per-spawn lookup only when git resolves to /usr/bin/git.
- * User-selected git on PATH still wins, children keep PATH, and lookup failures use `git`.
+ * The shim can open an installer during a background probe. Spawn the tool directly
+ * so a Mac without developer tools reports a normal missing executable instead.
  */
 const resolveMacosGit = Effect.fnUntraced(function* (
   env: NodeJS.ProcessEnv,
@@ -1258,6 +1267,7 @@ const resolveMacosGit = Effect.fnUntraced(function* (
     const cachedPath = cached.resolvedPath;
     if (
       cachedPath === null ||
+      cachedPath === MACOS_COMMAND_LINE_GIT ||
       (yield* Effect.promise(async () => resolveExecutable(cachedPath, "darwin", env))) !==
         undefined
     ) {
@@ -1265,16 +1275,19 @@ const resolveMacosGit = Effect.fnUntraced(function* (
     }
   }
   const pathGit = yield* Effect.promise(async () => resolveExecutable("git", "darwin", env));
-  const located = pathGit === MACOS_GIT_SHIM ? locateXcodeGit(env) : undefined;
-  const realGit =
-    located !== undefined &&
-    (yield* Effect.promise(async () => resolveExecutable(located, "darwin", env))) !== undefined
-      ? located
-      : // A match anchored to the cwd came through an empty PATH entry, which a child would search
-        // again from its own cwd; launch the file that was checked instead of bare `git`.
-        typeof cwd === "string" && pathGit === NodePath.posix.join(cwd, "git")
-        ? pathGit
-        : null;
+  let realGit: string | null = null;
+  if (pathGit === MACOS_GIT_SHIM) {
+    const located = locateXcodeGit(env);
+    realGit =
+      located !== undefined &&
+      located !== MACOS_GIT_SHIM &&
+      (yield* Effect.promise(async () => resolveExecutable(located, "darwin", env))) !== undefined
+        ? located
+        : MACOS_COMMAND_LINE_GIT;
+  } else if (typeof cwd === "string" && pathGit === NodePath.posix.join(cwd, "git")) {
+    // An empty PATH entry would be searched again from the child's own working directory.
+    realGit = pathGit;
+  }
   // The lookups above await and the cwd can move meanwhile; cache only what the key's cwd found.
   if (cwd !== null && pathSearchCwd(pathValue, "darwin") === cwd) {
     cacheCommandResolution(cache, cacheKey, realGit, nowNanos);

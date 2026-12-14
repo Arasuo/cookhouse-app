@@ -595,6 +595,17 @@ effectIt.layer(NodeServices.layer)("resolveSpawnCommand", (it) => {
       }).pipe(Effect.provideService(CommandResolutionCache, new Map())),
     );
 
+    it.effect("never starts the developer tools installer when macOS has only a shim", () =>
+      Effect.gen(function* () {
+        for (const xcrunGit of [undefined, "/usr/bin/git"]) {
+          const { host, resolve } = setup({ gitOnPath: "/usr/bin/git", xcrunGit });
+          expect(yield* resolve).toBe("/Library/Developer/CommandLineTools/usr/bin/git");
+          expect(yield* resolve).toBe("/Library/Developer/CommandLineTools/usr/bin/git");
+          expect(host.xcrunCalls).toBe(1);
+        }
+      }).pipe(Effect.provideService(CommandResolutionCache, new Map())),
+    );
+
     it.effect("keeps git when PATH has another git or the host is not macOS", () =>
       Effect.gen(function* () {
         const homebrew = setup({ gitOnPath: "/opt/homebrew/bin/git", xcrunGit: XCODE_GIT });

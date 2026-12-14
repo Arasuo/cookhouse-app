@@ -12786,7 +12786,7 @@
   "4591b4cd227d043e": "インストール済み · 次に設定",
   "0275eb1124b6ad4a": "次に設定",
   "8fb6fe8b4997d3ac": "Requires a terminal on this computer",
-  "084858a0740edd54": "ChatGPT or an OpenAI API key",
+  "a875ca0320fde4a2": "ChatGPT アカウント",
   "ac48b4b04d3e1239": "Claude subscription or Anthropic Console",
   "03061f8b23d9e122": "Google アカウント",
   "8eacea665a81477b": "未設定",
@@ -15736,7 +15736,6 @@
     },
     " を使用"
   ],
-  "a875ca0320fde4a2": "ChatGPT アカウント",
   "96e0b0d8c9ffbc58": "サインインを準備しています。",
   "94906bc2c1703d86": "Codex のセットアップに失敗しました。もう一度お試しください。",
   "e063e74c0a8849b2": "ChatGPT のサインインを完了できませんでした。もう一度お試しください。",

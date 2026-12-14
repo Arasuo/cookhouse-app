@@ -91,7 +91,7 @@ export class NamedProjectFolderError extends Schema.TaggedError<NamedProjectFold
 ) {
   override get message(): string {
     return isGitCommandError(this.cause) && isMissingExecutable(this.cause.cause)
-      ? "Git isn't installed on this machine. Install Git to create a project."
+      ? "Git isn't installed on this machine. Choose No project to start without Git, or install Git to create a new project."
       : "Failed to create the project folder.";
   }
 }
@@ -206,14 +206,14 @@ function namedProjectReadme(name: string): string {
     "",
     `# ${name}`,
     "",
-    "Created in [T3 Code](https://t3.codes).",
+    "Created in [Cookhouse](https://github.com/Arasuo/cookhouse-app).",
     "",
   ].join("\n");
 }
 
 function describeCommitFailure(stderr: string): string {
   if (/identity unknown|tell me who you are|no (name|email) was given/i.test(stderr)) {
-    return "Git has no name or email on this machine. Set user.name and user.email, then commit.";
+    return "Git has no name or email on this machine. Your project is ready to use. Set your name and email in Git before saving a commit.";
   }
   const lines = stderr
     .split("\n")

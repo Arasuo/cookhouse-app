@@ -1,6 +1,9 @@
 {
   "name": "cookhouse-app",
   "private": true,
+  "description": "Create software with a team of AI chefs in a pixel-art kitchen.",
+  "license": "MIT",
+  "repository": "https://github.com/Arasuo/cookhouse-app.git",
   "type": "module",
   "scripts": {
     "prepare": "vp config --no-agent",
@@ -47,10 +50,10 @@
     "release:smoke": "node scripts/smoke-desktop-app.ts",
     "clip:whats-new": "node scripts/whats-new-clip.ts",
     "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules apps/*/dist apps/*/dist-electron packages/*/dist .vite-plus apps/*/.vite-plus packages/*/.vite-plus",
-    "sync:repos": "node scripts/sync-reference-repos.ts"
+    "sync:repos": "node scripts/sync-reference-repos.ts",
+    "i18n:untranslated": "node scripts/i18n-untranslated.ts"
   },
   "devDependencies": {
-    "@coderabbitai/config": "1.2.0",
     "@effect/tsgo": "0.76.2",
     "@shadcn/lint": "0.1.5",
     "@types/node": "catalog:",
@@ -60,8 +63,5 @@
   "engines": {
     "node": "26.14.0"
   },
-  "packageManager": "pnpm@12.26.0",
-  "description": "Create software with a team of AI chefs in a pixel-art kitchen.",
-  "license": "MIT",
-  "repository": "https://github.com/Arasuo/cookhouse-app.git"
+  "packageManager": "pnpm@12.26.0"
 }

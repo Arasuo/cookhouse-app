@@ -18,7 +18,7 @@ Cookhouse is an unofficial, independent fork of [T3 Code](https://github.com/pin
 
 > Build a cozy reading tracker called Bookshelf. Let me add books, move them from Want to read to Finished, and set a yearly goal. Save everything locally and make sure the buttons work.
 
-This path needs internet access. No separate T3 Code installation, developer tools or terminal commands are needed. Creating a Git repository or using another provider may require additional tools.
+You need internet access and a provider account. You can start with **No project** without installing T3 Code or typing terminal commands. Creating a new Git repository or using another provider may require extra tools.
 
 **Early beta.** The Mac app has no Apple Developer ID signature or notarization. The Windows installer lacks a verified publisher signature. Your system may warn or block you. Read the [installation guide](docs/user/cookhouse.md) and download only from this project's releases. Updates are manual.
 

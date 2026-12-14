@@ -21,6 +21,10 @@ export function NoProjectsHero() {
   const scratchTargetEnvironmentId = scratchEnvironmentId(primaryEnvironmentId);
 
   const addProject = () => openCommandPalette({ open: "add-project" });
+  const startIdea =
+    scratchTargetEnvironmentId === null
+      ? null
+      : () => void startScratchThread(scratchTargetEnvironmentId);
   return (
     <SidebarInset
       {...contentArea}
@@ -32,13 +36,10 @@ export function NoProjectsHero() {
         {isElectron ? <WorkspacePageHeader electron /> : null}
         <div className={styles.welcome}>
           <div className={styles.empty}>
-            <KitchenWelcome onSelect={addProject} />
+            <KitchenWelcome onSelect={startIdea ?? addProject} />
             <IdeaHeadline onNewProject={addProject}>
-              {scratchTargetEnvironmentId === null ? null : (
-                <KitchenButton
-                  kind="secondary"
-                  onClick={() => void startScratchThread(scratchTargetEnvironmentId)}
-                >
+              {startIdea === null ? null : (
+                <KitchenButton kind="primary" onClick={startIdea}>
                   <MessageSquareDashedIcon aria-hidden="true" />
                   {gt`No project`}
                 </KitchenButton>

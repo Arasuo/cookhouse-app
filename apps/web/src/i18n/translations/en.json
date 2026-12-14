@@ -13160,7 +13160,7 @@
   "4591b4cd227d043e": "Installed · up next",
   "0275eb1124b6ad4a": "Up next",
   "8fb6fe8b4997d3ac": "Requires a terminal on this computer",
-  "084858a0740edd54": "ChatGPT or an OpenAI API key",
+  "a875ca0320fde4a2": "ChatGPT account",
   "ac48b4b04d3e1239": "Claude subscription or Anthropic Console",
   "03061f8b23d9e122": "Google account",
   "8eacea665a81477b": "Not set up",
@@ -16376,7 +16376,6 @@
       "v": "v"
     }
   ],
-  "a875ca0320fde4a2": "ChatGPT account",
   "96e0b0d8c9ffbc58": "Preparing sign-in.",
   "94906bc2c1703d86": "Codex setup failed. Try again.",
   "e063e74c0a8849b2": "ChatGPT sign-in could not finish. Try again.",

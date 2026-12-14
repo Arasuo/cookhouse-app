@@ -8,13 +8,20 @@ Download the installer for your computer from [Cookhouse releases](https://githu
 - **Mac with Intel** — If **Processor** says Intel, choose **Cookhouse-mac-x64.dmg** instead. Both Mac downloads require macOS 13 or later.
 - **Windows** — Choose **Cookhouse-win-x64.exe** for an Intel or AMD 64-bit PC. Open the installer and follow the prompts, then find Cookhouse in Start.
 
-This early beta lacks an Apple Developer ID signature, Apple notarization and a Windows publisher certificate. You may see an unverified developer warning or a blocked launch. Check the source before opening it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) for Mac warnings. If you are unsure, wait for a signed release. Cookhouse never needs a password or keychain reset.
+### If your computer shows a warning
+
+This early beta has no Apple Developer ID signature, Apple notarization or verified Windows publisher. Download only from the [Cookhouse release page](https://github.com/Arasuo/cookhouse-app/releases/latest). If you are unsure about a file, wait for a signed release.
+
+- **Mac** — If macOS says the developer cannot be verified, first check where you downloaded the app. If you trust this copy, [Apple’s guide](https://support.apple.com/en-us/102445) explains the per-app **System Settings → Privacy & Security → Open Anyway** option after an attempted launch.
+- **Windows** — Read [Microsoft’s guidance on unsigned apps](https://support.microsoft.com/en-us/windows/privacy/about-unsigned-apps). Your computer may block the installer. Follow your organization’s policy on managed devices.
+
+Stop if your computer reports malware or damage. Leave your security protections on. Cookhouse never needs a password or keychain reset.
 
 ## Connect your first AI assistant
 
-1. Click **Set up** beside **Codex**. Let Cookhouse download the tools it needs. An internet connection is required.
-2. Choose **Open auth.openai.com** and sign in to a ChatGPT account with Codex access in your browser. If Cookhouse found a connected account already, you can skip this step.
-3. Return to Cookhouse, choose **Open kitchen**, then **No project**. This gives the idea its own workspace. You can skip importing existing projects.
+1. Give Cookhouse a moment to check your assistants, then click **Set up** beside **Codex**. Let Cookhouse download the tools it needs. An internet connection is required.
+2. Choose **Open auth.openai.com** and sign in to a ChatGPT account with Codex access in your browser. You don’t need an API key for this option. If Cookhouse found a connected account already, you can skip this step.
+3. Return to Cookhouse, choose **Open kitchen**, then **No project**. This gives the idea its own workspace. Skip importing existing projects for this walkthrough. If macOS offers developer tools, you can decline for this step.
 4. Type an idea and press **Start cooking**. Try this one.
 
 > Build a cozy reading tracker called Bookshelf. Let me add books, move them from Want to read to Finished, and set a yearly goal. Save everything locally and make sure the buttons work.
@@ -23,7 +30,9 @@ Cookhouse is free to download. Your AI provider's limits and charges still apply
 
 ## Use the kitchen
 
-After setup, choose **New project** to create or open a folder. Choose **No project** to work in a scratch workspace when your connected computer supports it. You can change the selected project before sending your idea.
+Start with **No project** for a fresh workspace. If an imported project is already open, press **Command-K** on Mac or **Ctrl-K** on Windows, then choose **New thread without a project**. If you already have a folder, choose **New project → Local folder**. Creating a new Git repository requires Git, and saving a commit requires a name and email in Git. You can switch workspaces before sending your idea.
+
+The packaged beta uses your own computer by default. SSH server installation is unavailable in this release.
 
 At **What do you want to build?**, describe your idea, select a signed-in coding agent and press **Start cooking** or the send arrow. The first ordinary message in an unused project makes your selected agent the head chef. Opening empty chats does not count. New threads in a previously used project open in regular chat. Each new **No project** thread starts a separate kitchen.
 

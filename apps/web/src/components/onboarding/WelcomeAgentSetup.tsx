@@ -597,7 +597,7 @@ export function SetupAgentRow({
       ) : phase === "terminalInstall" || phase === "terminalSignIn" ? (
         gt`Requires a terminal on this computer`
       ) : provider.driver === "codex" ? (
-        gt`ChatGPT or an OpenAI API key`
+        gt`ChatGPT account`
       ) : provider.driver === "claudeAgent" ? (
         gt`Claude subscription or Anthropic Console`
       ) : provider.driver === "antigravity" ? (
