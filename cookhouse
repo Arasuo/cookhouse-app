@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# Local launcher for macOS and Linux. All bootstrapped tools stay in this checkout.
+set -euo pipefail
+umask 077
+unset CDPATH
+cd "$(dirname "$0")"
+root=$PWD
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin"
+launch=start
+build=auto
+for arg in "$@"; do
+  case "$arg" in
+    --no-browser) launch=serve ;;
+    --rebuild) build=always ;;
+    --help|-h)
+      printf '%s\n' 'Usage: ./cookhouse [--no-browser] [--rebuild]' \
+        '  --no-browser  Start without opening a browser.' \
+        '  --rebuild     Rebuild the web app before starting.' \
+        'COOKHOUSE_HOME selects a separate data folder (default ~/.cookhouse).' \
+        'COOKHOUSE_PORT selects the local port (default 4087).'
+      exit 0 ;;
+    *) printf 'Unknown option %s\n' "$arg" >&2; exit 2 ;;
+  esac
+done
+
+port=${COOKHOUSE_PORT:-4087}
+if [[ ! "$port" =~ ^[0-9]{1,5}$ ]] || (( 10#$port < 1 || 10#$port > 65535 )); then
+  printf '%s\n' 'Choose a COOKHOUSE_PORT between 1 and 65535 (default 4087).' >&2
+  exit 2
+fi
+port=$((10#$port))
+
+# A launcher invoked from another T3 terminal must not inherit its server, relay, pairing,
+# developer shortcuts or provider API credentials. Subscription CLIs use their own logins.
+while read -r key; do
+  case "$key" in
+    T3CODE_*|T3_*|VITE_*|OPENAI_API_KEY|ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN|OPENAI_BASE_URL|ANTHROPIC_BASE_URL)
+      unset "$key" ;;
+  esac
+done < <(compgen -e)
+export T3CODE_HOME="${COOKHOUSE_HOME:-$HOME/.cookhouse}"
+export T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD=false T3CODE_LAN=false T3CODE_TAILSCALE_SERVE=false
+export T3CODE_MODE=web
+export T3CODE_TELEMETRY_ENABLED=false
+if [[ "$T3CODE_HOME" != /* || "$T3CODE_HOME" == *[[:space:]] || "$T3CODE_HOME/" == */../* ]]; then
+  printf '%s\n' 'Give COOKHOUSE_HOME an absolute folder path without .. or trailing spaces.' >&2
+  exit 2
+fi
+
+# Check existing ancestors before mkdir, including aliases into the original installation.
+unsafe_home() {
+  printf '%s\n' 'Choose a separate COOKHOUSE_HOME with its own userdata folder to protect T3.' >&2
+  exit 2
+}
+ancestor=$T3CODE_HOME
+while [[ ! -e "$ancestor" ]]; do
+  ancestor=${ancestor%/*}
+  ancestor=${ancestor:-/}
+done
+ancestor=$(cd -P "$ancestor" && pwd -P)
+while [[ "$ancestor" != / ]]; do
+  if [[ "$ancestor" -ef "$HOME/.t3/userdata" ]]; then unsafe_home; fi
+  ancestor=${ancestor%/*}
+  ancestor=${ancestor:-/}
+done
+if [[ "$T3CODE_HOME/" == "$HOME/.t3/" || "$T3CODE_HOME/" == "$HOME/.t3/userdata/"* ||
+      -L "$T3CODE_HOME/userdata" ||
+      -L "$T3CODE_HOME/userdata/statev2.sqlite" ||
+      "$T3CODE_HOME/userdata/statev2.sqlite" -ef "$HOME/.t3/userdata/statev2.sqlite" ]]; then
+  unsafe_home
+fi
+mkdir -p "$T3CODE_HOME"
+if [[ "$T3CODE_HOME" -ef "$HOME/.t3" || "$T3CODE_HOME" -ef "$HOME/.t3/userdata" ]]; then
+  unsafe_home
+fi
+
+. "$root/scripts/cookhouse-setup.sh"
+
+# Probe only our loopback address. Never open a browser or send a request to an existing listener.
+node -e '
+  const port = Number(process.argv[1]);
+  const probe = require("node:net").createServer();
+  probe.on("error", error => {
+    console.error(error.code === "EADDRINUSE"
+      ? `Port ${port} is in use. If cookhouse is already open, return to its tab or stop it with Control-C in its terminal.`
+      : `Cannot use local port ${port} (${error.code}).`);
+    console.error(`To use another port, run COOKHOUSE_PORT=${port === 4087 ? 4088 : 4087} ./cookhouse`);
+    process.exitCode = 1;
+  });
+  probe.listen(port, "127.0.0.1", () => probe.close());
+' "$port"
+
+cookhouse_install_dependencies
+client=apps/web/dist/index.html
+if [[ "$build" == always || -f .t3/cookhouse-build-pending || ! -s "$client" ]] ||
+   [[ -n "$(find apps/web/src apps/web/public apps/web/index.html apps/web/vite.config.ts \
+      packages/contracts/src packages/shared/src packages/client-runtime/src pnpm-lock.yaml \
+      -type f -newer "$client" -print -quit)" ]]; then
+  printf '%s\n' 'Building the cookhouse workspace…'
+  touch .t3/cookhouse-build-pending
+  if ! (cd apps/web && vp build) || [[ ! -s "$client" ]]; then
+    printf '%s\n' 'Could not build cookhouse. Check the error above and reopen cookhouse to retry.' >&2
+    exit 1
+  fi
+  rm -f .t3/cookhouse-build-pending
+fi
+
+printf '%s\n' 'Starting cookhouse. Keep this terminal open while the kitchen is working.' \
+  'Stop the local server with Control-C. Keep any pairing links private.'
+exec node apps/server/src/bin.ts "$launch" --base-dir "$T3CODE_HOME" --host 127.0.0.1 \
+  --port "$port"

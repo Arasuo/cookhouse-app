@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="portrait" data-preparing="running" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path fill="#402438" d="M19 41h26v3h3v3h2v4h2v5H12v-5h2v-4h2v-3h3z"></path><path fill="#e9bba2" d="M20 43h24v2h2v3h2v4h2v4H14v-4h2v-4h2v-3h2z"></path><path fill="#fff3cb" d="M20 44h24v2h2v3h1v4H17v-5h2v-3h1zM23 53h18v3H23z"></path><path fill="#fffdf0" d="M20 45h4v4h-2v2h-5v-3h2v-2h1zM38 46h5v3h-5zM24 51h6v4h-6z"></path><path fill="#402438" d="M24 50h2v2h-2zM24 54h2v2h-2zM38 50h2v2h-2zM38 54h2v2h-2zM22 43h20v3h-3v2h-4v3h-1v3h-4v-3h-1v-3h-4v-2h-3z"></path><path fill="#1d8b7b" d="M24 43h16v2h-3v2h-3v2h-1v4h-2v-4h-1v-2h-3v-2h-3z"></path><path fill="#ffc147" d="M31 46h2v2h-2z"></path><path fill="#402438" d="M18 23h28v3h2v6h2v7h-3v1h-3v2h-3v2h-5v1h-8v-1h-5v-2h-3v-2h-3v-1h-3v-7h2v-6h2z"></path><path fill="#cd6051" d="M20 26h24v8h4v3h-5v3h-3v2h-5v1h-7v-1h-4v-2h-3v-3h-5v-3h4z"></path><path fill="#f19e63" d="M21 27h21v11h-2v2h-4v1H25v-1h-2v-2h-2zM16 34h2v2h-2zM46 34h2v2h-2z"></path><path fill="#402438" d="M17 23h30v3h2v7h-3v3h-3v-5h-2v-3h-4v-1H26v2h-3v2h-2v5h-3v-3h-3v-7h2z"></path><path fill="#45283d" d="M17 25h30v6h-2v3h-1v-5h-2v-2h-5v-1H25v1h-3v2h-2v5h-1v-3h-2z"></path><path fill="#784151" d="M18 26h3v2h-3zM43 26h3v2h-3z"></path><path fill="#45283d" d="M22 25h14v2h-4v2h-5v1h-5z"></path><path fill="#402438" d="M17 24v-6h2v-4h3v-2h4v-2h13v2h4v2h2v3h3v3h2v8h-3v3h-4v-3H18v-4zM47 23h4v-3h6v5h-2v2h-3v2h3v2h2v5h-5v-2h-3v-4h-3z"></path><path fill="#1d8b7b" d="M19 25v-6h2v-4h3v-1h3v-2h11v2h4v2h2v3h2v3h2v5h-5v-1H21v-1zM49 25h3v-3h3v2h-2v2h-4zM49 28h2v2h2v2h2v2h-2v-1h-2v-2h-2z"></path><path fill="#fff3b7" d="M19 22h26v2H19zM23 17h2v2h-2zM29 15h2v2h-2zM34 18h2v2h-2zM39 15h2v2h-2zM46 22h1v3h-1z"></path><path fill="#fff" opacity=".28" d="M21 16h2v-2h4v-2h7v2h-5v1h-4v2h-2v3h-2z"></path><path fill="#df544d" opacity=".65" d="M21 36h4v2h-4zM39 36h4v2h-4z"></path><path fill="#cd6051" d="M31 35h2v2h-2z"></path><path fill="#fff3b7" opacity=".43" d="M22 30h7v6h-7zM35 30h7v6h-7z"></path><path fill="#402438" d="M24 31h4v5h-4zM36 31h4v5h-4z"></path><path fill="#fffdf0" d="M24 31h2v2h-2zM36 31h2v2h-2z"></path><path fill="#402438" fill-rule="evenodd" d="M20 29h10v2h4v-2h10v7h-2v2h-6v-2h-2v-3h-4v3h-2v2h-6v-2h-2zM22 30h7v7h-7zM35 30h7v7h-7z"></path><path fill="#402438" d="M28 37h2v1h4v-1h2v2h-2v1h-4v-1h-2z"></path><path fill="#402438" d="M15 51h7v2h2v5h-2v1h-7v-1h-2v-5h2z"></path><path fill="#cd6051" d="M16 52h5v2h1v3h-7v-4h1z"></path><path fill="#f19e63" d="M16 52h5v2h1v1h-4v1h-3v-3h1z"></path><g class="tool"><path fill="#402438" d="M21 53h23v6h-3v2h-3v2H27v-2h-3v-2h-3z"></path><path fill="#ffe392" d="M23 54h19v2H23z"></path><g class="stir"><path fill="#402438" d="M30 55v-3h2v-3h2v-3h2v-3h2v-3h4v4h-2v3h-2v3h-2v3h-2v3h-4z"></path><path fill="#d97538" d="M32 55v-3h2v-3h2v-3h2v-3h1v-2h2v2h-2v3h-2v3h-2v3h-2v3z"></path><path fill="#402438" d="M37 46h7v2h2v6h-2v1h-5v-1h-2v-2h-2v-4h2z"></path><path fill="#cd6051" d="M38 47h5v2h1v4h-4v-1h-2v-1h-1v-3h1z"></path><path fill="#f19e63" d="M38 47h4v2h1v2h-5v-1h-1v-2h1z"></path></g><path fill="#1d8b7b" d="M23 56h19v2h-3v2h-2v1h-9v-1h-2v-2h-3z"></path><path fill="#fff3b7" d="M22 55h21v1H22zM25 57h4v1h-4zM28 58h3v1h-3z"></path></g><style>@media(prefers-reduced-motion:no-preference){  .chop,
+  .slices {
+    animation: chop 1.9s steps(1) 760ms infinite;
+  }
+  .slices {
+    animation-name: scatter;
+  }
+  .chop {
+    transform: translateY(-2px);
+  }
+  .flip,
+  .omelet {
+    animation: flip 2.6s steps(1) 760ms infinite;
+  }
+  .omelet {
+    transform-origin: 30px 53px;
+    animation-name: toss;
+  }
+  .stir {
+    animation: stir 1.6s steps(1) infinite;
+  }
+@keyframes chop {
+  5%,
+  27%,
+  49% {
+    transform: translateY(-4px);
+  }
+  12%,
+  34%,
+  56% {
+    transform: translateY(4px);
+  }
+  19%,
+  41%,
+  63% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes scatter {
+  12%,
+  34%,
+  56% {
+    transform: translate(2px, -4px);
+  }
+  18%,
+  40%,
+  62% {
+    transform: translate(3px, -2px);
+  }
+  24%,
+  46%,
+  68% {
+    transform: none;
+  }
+}
+@keyframes flip {
+  5%,
+  34% {
+    transform: translate(-1px, 1px);
+  }
+  10% {
+    transform: translate(2px, -4px);
+  }
+  14%,
+  30% {
+    transform: translate(1px, -2px);
+  }
+  20%,
+  39% {
+    transform: none;
+  }
+}
+@keyframes toss {
+  12%,
+  30% {
+    transform: translate(4px, -3px);
+  }
+  15% {
+    transform: translate(13px, -6px) rotate(30deg);
+  }
+  19% {
+    transform: translate(21px, -14px) rotate(68deg);
+  }
+  23% {
+    transform: translate(21px, -14px) rotate(115deg);
+  }
+  27% {
+    transform: translate(13px, -6px) rotate(155deg);
+  }
+  34% {
+    transform: none;
+  }
+}
+@keyframes stir {
+  20% {
+    transform: translate(-2px, -1px);
+  }
+  35% {
+    transform: translate(-4px, 0);
+  }
+  50% {
+    transform: translate(-2px, 1px);
+  }
+  65% {
+    transform: translate(0, 0);
+  }
+}
+
+}</style></svg>

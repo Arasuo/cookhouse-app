@@ -1,0 +1,61 @@
+#!/bin/bash
+# Thin macOS bootstrap for the checkout's Electron dev runner.
+set -euo pipefail
+umask 077
+unset CDPATH
+cd "$(dirname "$0")"
+if [[ $(uname -s) != Darwin ]]; then
+  echo 'Cookhouse Desktop requires macOS.' >&2
+  exit 1
+fi
+if [[ $# -ne 0 ]]; then
+  echo 'Usage: ./cookhouse-desktop' >&2
+  exit 2
+fi
+root=$PWD
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin"
+
+# A terminal opened inside another instance inherits its connection and service settings.
+while read -r key; do
+  case "$key" in
+    T3CODE_*|T3_*|VITE_*|HOST|PORT|ELECTRON_*|OPENAI_API_KEY|ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN|OPENAI_BASE_URL|ANTHROPIC_BASE_URL)
+      unset "$key" ;;
+  esac
+done < <(compgen -e)
+
+if [[ "$HOME" != /* ]]; then
+  echo 'Cookhouse Desktop needs an absolute home directory.' >&2
+  exit 1
+fi
+export T3CODE_HOME="$HOME/.cookhouse-desktop"
+export T3CODE_DESKTOP_APP_USER_MODEL_ID=local.cookhouse.desktop
+export T3CODE_DEV_INSTANCE=cookhouse-desktop
+export T3CODE_DISABLE_AUTO_UPDATE=true T3CODE_TELEMETRY_ENABLED=false
+export T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD=false T3CODE_TAILSCALE_SERVE=false
+
+# Only reuse a directory created by this launcher. Never adopt a web or T3 database.
+marker="$T3CODE_HOME/.cookhouse-desktop"
+if [[ ! -e "$T3CODE_HOME" && ! -L "$T3CODE_HOME" ]]; then
+  mkdir "$T3CODE_HOME"
+  touch "$marker"
+fi
+if [[ ! -f "$marker" || -L "$marker" ||
+      "$T3CODE_HOME" -ef "$HOME/.t3" || "$T3CODE_HOME" -ef "$HOME/.cookhouse" ||
+      "$T3CODE_HOME/userdata/statev2.sqlite" -ef "$HOME/.t3/userdata/statev2.sqlite" ||
+      "$T3CODE_HOME/userdata/statev2.sqlite" -ef "$HOME/.cookhouse/userdata/statev2.sqlite" ]]; then
+  echo "Refusing to use an unrelated data directory at $T3CODE_HOME." >&2
+  exit 1
+fi
+for path in "$T3CODE_HOME" "$T3CODE_HOME/userdata" "$T3CODE_HOME/userdata/statev2.sqlite" \
+            "$T3CODE_HOME/electron" "$T3CODE_HOME/electron/t3code-dev" "$T3CODE_HOME/electron/T3 Code (Dev)"; do
+  if [[ -L "$path" ]]; then
+    echo "Refusing to use a linked desktop path at $path." >&2
+    exit 1
+  fi
+done
+
+. "$root/scripts/cookhouse-setup.sh"
+cookhouse_install_dependencies
+
+echo 'Starting Cookhouse Desktop. Keep this terminal open and press Control-C here to stop it.'
+exec vp run dev:desktop --no-seed --home-dir "$T3CODE_HOME"

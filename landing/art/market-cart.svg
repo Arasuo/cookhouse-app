@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="80" viewBox="0 0 144 80" shape-rendering="crispEdges">
+  <defs>
+    <g id="wheel">
+      <path fill="#402438" d="M0 4h2V2h2V0h9v2h2v2h2v9h-2v2h-2v2H4v-2H2v-2H0z"/>
+      <path fill="#905065" d="M2 5h2V3h8v2h2v7h-2v2H5v-2H2z"/>
+      <path fill="#e9bba2" d="M3 5h2V3h6v1H6v2H4v4H3z"/>
+      <path fill="#402438" d="M5 7h2V5h4v2h1v4h-2v1H6v-1H5z"/>
+      <path fill="#ffc147" d="M7 7h3v3H7z"/>
+    </g>
+    <g id="apple">
+      <path fill="#613242" d="M0 5h2V3h4V1h2v2h5v2h2v8h-2v2h-3v1H4v-1H2v-2H0z"/>
+      <path fill="#b8323a" d="M1 6h2V4h9v2h2v6h-2v2H4v-1H2v-2H1z"/>
+      <path fill="#ff5134" d="M1 6h2V4h9v7h-2v2H4v-1H2v-2H1z"/>
+      <path fill="#fff3b7" d="M3 6h4v1H5v2H3z"/>
+      <path fill="#37714e" d="M7 4V2h2V0h5v3h-2v2H8v1H6V4z"/>
+      <path fill="#95d253" d="M9 2h2V1h2v1h-2v1H9z"/>
+    </g>
+    <g id="citrus">
+      <path fill="#79343e" d="M0 4h2V2h2V0h7v2h2v2h2v7h-2v2h-2v2H4v-2H2v-2H0z"/>
+      <path fill="#f37a2e" d="M1 5h2V3h2V1h5v2h2v2h2v5h-2v2h-2v2H5v-2H3v-2H1z"/>
+      <path fill="#ffca3b" d="M1 5h2V3h2V1h5v2h2v6h-2v2H8v1H5v-2H2V8H1z"/>
+      <path fill="#fff3b7" d="M3 5h2V3h3v2H6v2H3zM10 8h1v1h-1z"/>
+    </g>
+    <g id="greens">
+      <path fill="#4b3741" d="M0 12h2V7h4V3h6V0h10v3h4v5h4v12h-3v4H15v-1H7v-2H3v-4H0z"/>
+      <path fill="#37714e" d="M2 12h2V8h4V4h5V2h8v3h4v4h4v10h-4v3H9v-2H5v-4H2z"/>
+      <path fill="#62ac4d" d="M4 12V9h4V6h5V2h8v3h3v5h-3v3h-3v3h-4v-4h-4v-2H7v4H4zM23 14h2v-4h3v7h-3v3h-5v-3h3zM5 14h4v-2h2v3h3v4h2v2h-6v-2H7v-2H5z"/>
+      <path fill="#b0de5e" d="M9 7h4V4h6v2h-4v3h-2V8H9zM2 12h4v2H4v2H2zM20 11h3V8h2v3h-2v2h-3zM10 16h2v2h-2z"/>
+      <path fill="#ffef9b" d="M14 4h3v1h-3zM4 11h2v1H4z"/>
+    </g>
+    <g id="brace">
+      <path fill="#693146" d="M0 0h8v23H0z"/>
+      <path fill="#dd8449" d="M1 1h5v20H1z"/>
+      <path fill="#ffca60" d="M1 1h1v19H1zM3 2h2v2H3zM3 17h2v2H3z"/>
+    </g>
+  </defs>
+  <path fill="#803641" opacity=".35" d="M7 68h7v-4h109v2h9v4h6v4h-12v3H15v-3H7z"/>
+  <path fill="#522b40" d="M4 35h19v5H4zM15 40h113v25H15z"/>
+  <path fill="#e68d43" d="M6 36h12v2H6z"/>
+  <use href="#wheel" x="22" y="58"/>
+  <use href="#wheel" x="103" y="58"/>
+  <path fill="#613242" d="M16 17h110v4h2v8h3v10h2v10H10V30h3v-8h3z"/>
+  <path fill="#e17c41" d="M17 19h107v5h2v7h2v9H13v-9h2v-8h2z"/>
+  <path fill="#ffcc6c" d="M17 19h107v2H17zM15 25h2v8h-2z"/>
+  <path fill="#7c3741" d="M19 23h103v18H19z"/>
+  <use href="#greens" x="15" y="5"/>
+  <use href="#greens" x="31" y="14"/>
+  <use href="#greens" x="11" y="20"/>
+  <use href="#apple" x="55" y="14"/>
+  <use href="#apple" x="78" y="13"/>
+  <use href="#apple" x="65" y="8"/>
+  <use href="#apple" x="62" y="21"/>
+  <use href="#apple" x="76" y="24"/>
+  <use href="#apple" x="51" y="26"/>
+  <use href="#apple" x="64" y="30"/>
+  <use href="#citrus" x="93" y="16"/>
+  <use href="#citrus" x="111" y="17"/>
+  <use href="#citrus" x="103" y="9"/>
+  <use href="#citrus" x="102" y="23"/>
+  <use href="#citrus" x="91" y="30"/>
+  <use href="#citrus" x="115" y="28"/>
+  <use href="#citrus" x="104" y="34"/>
+  <path fill="#603142" d="M48 18h5v23h-5zM88 18h5v22h-5zM9 39h124v9h-4v13H13V48H9z"/>
+  <path fill="#ed9547" d="M49 19h2v20h-2zM89 19h2v20h-2zM11 41h120v5H11z"/>
+  <path fill="#ffd77b" d="M11 41h120v2H11zM21 44h13v1H21zM72 44h9v1h-9z"/>
+  <path fill="#be5e39" d="M15 48h112v5H15zM15 54h112v5H15z"/>
+  <path fill="#ed9547" d="M15 48h112v2H15zM15 54h112v2H15zM22 51h14v1H22zM61 57h17v1H61zM103 51h11v1h-11z"/>
+  <use href="#brace" x="14" y="39"/>
+  <use href="#brace" x="47" y="39"/>
+  <use href="#brace" x="86" y="39"/>
+  <use href="#brace" x="120" y="39"/>
+</svg>

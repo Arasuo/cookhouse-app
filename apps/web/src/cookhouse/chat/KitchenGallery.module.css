@@ -1,0 +1,61 @@
+.thumbnail {
+  width: 1.75rem;
+  height: 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.16rem;
+  object-fit: cover;
+}
+
+@container board (width < 42rem) {
+  .label {
+    display: none;
+  }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.gallery:has(figure:only-child) {
+  padding: 0;
+}
+
+.gallery figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.375rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0.375rem;
+  box-shadow:
+    0 3px 0 var(--ink),
+    inset 0 0 0 2px #ffdc96;
+}
+
+.gallery figure > div {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--rule);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.gallery figure img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.gallery figcaption {
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.5rem 0.125rem 0.125rem;
+  line-height: 1.3;
+}

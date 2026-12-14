@@ -1,0 +1,316 @@
+.board.board {
+  container: board / size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #efad68 url("../art/floor.svg") center top / 324px auto;
+}
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.875rem;
+  z-index: 2;
+  pointer-events: none;
+}
+.bar > * {
+  pointer-events: auto;
+}
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-inline-end: auto;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  border-radius: 0.5rem;
+  padding: 0.32rem 0.65rem;
+  box-shadow: 0 3px var(--ink);
+}
+.badge > span:first-child svg:first-child {
+  width: 1.65rem;
+}
+.badge > span:first-child svg:nth-child(2) {
+  width: 7rem;
+}
+.floor {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding-bottom: calc(var(--kitchen-composer-height, 8rem) + 1rem);
+  scroll-padding-block: 4rem calc(var(--kitchen-composer-height, 8rem) + 1rem);
+  box-shadow:
+    inset 0 0 0 3px #6a3443,
+    inset 0 0 0 8px #ac563a,
+    inset 0 0 0 11px #ef9d51;
+  --pass: clamp(640px, min(86cqw, 89cqh), 1100px);
+  /* Split the available height between two rows, leaving the speech bubbles and composer clear. */
+  --row: calc(32cqh - 5.75rem);
+  --crew-height: clamp(100px, var(--row) * 0.67, 210px);
+  --counter-depth: clamp(64px, var(--row) * 0.41, 148px);
+}
+.counters {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(18px, 2.5cqh, 40px) 3%;
+  margin: calc(var(--pass) * -0.042) auto 0;
+  width: 94%;
+  max-width: 106rem;
+}
+.counters > section {
+  flex: 0 0 31.33%;
+}
+.floor:is([data-rooms="3"], [data-rooms="4"]) {
+  --row: calc(34cqh - 5.75rem);
+  --pass: clamp(670px, min(88cqw, 105cqh), 1260px);
+}
+.floor:is([data-rooms="3"], [data-rooms="4"]) .counters {
+  margin-top: calc(var(--pass) * -0.135);
+  column-gap: 12%;
+}
+.floor:is([data-rooms="3"], [data-rooms="4"]) .counters > section {
+  flex-basis: 44%;
+}
+.floor[data-rooms="3"] {
+  --row: calc(36.5cqh - 5.75rem);
+}
+.floor[data-rooms="3"] .counters {
+  row-gap: 0;
+}
+@container board (width >= 54rem) {
+  .floor[data-rooms="3"] .counters {
+    background: url("../art/kitchen.svg#basket") center 31% / min(10%, 13cqh) auto no-repeat;
+  }
+  .floor[data-rooms="4"] .counters {
+    background:
+      url("../art/flour-sacks.svg") center 35% / 9% auto no-repeat,
+      url("../art/pickle-crock.svg") center 90% / 9% auto no-repeat;
+  }
+}
+.floor[data-rooms="3"] .counters > section:last-child {
+  margin-top: -3cqh;
+}
+.floor[data-rooms="3"] .counters::before,
+.floor[data-rooms="3"] .counters::after {
+  content: "";
+  position: absolute;
+  width: 27%;
+  bottom: 1%;
+  height: 42%;
+  background:
+    url("../art/flour-sacks.svg") right bottom / 34% auto no-repeat,
+    var(--market-cart) left center / 88% auto no-repeat;
+  left: 0;
+  pointer-events: none;
+}
+.floor[data-rooms="3"] .counters::after {
+  left: auto;
+  right: 0;
+  background:
+    url("../art/pickle-crock.svg") left bottom / 34% auto no-repeat,
+    var(--herb-cart) right center / 88% auto no-repeat;
+}
+@container board (width < 54rem) {
+  .counters > section {
+    flex-basis: 48%;
+  }
+  .floor:is([data-rooms="3"], [data-rooms="4"]) .counters {
+    column-gap: 4%;
+    margin-top: calc(var(--pass) * -0.06);
+  }
+  .floor:is([data-rooms="3"], [data-rooms="4"]) .counters > section {
+    flex-basis: 48%;
+  }
+  .floor[data-rooms="3"] .counters > section:last-child {
+    margin-top: 1rem;
+  }
+}
+@container board (width < 38rem) {
+  .floor[data-rooms] {
+    --pass: 590px;
+    --crew-height: 43cqw;
+    --counter-depth: 22cqw;
+  }
+  .floor[data-rooms] .counters {
+    margin-top: 1rem;
+    width: 90%;
+    row-gap: 1.25rem;
+  }
+  .floor[data-rooms] .counters > section {
+    flex-basis: 100%;
+  }
+  .floor[data-rooms] .counters > section:last-child {
+    margin-top: 0;
+  }
+  .floor[data-rooms] .counters::before,
+  .floor[data-rooms] .counters::after {
+    display: none;
+  }
+}
+@container board (width < 45rem) {
+  .historyLabel,
+  .badge > span:first-child svg:nth-child(2) {
+    display: none;
+  }
+  .bar {
+    padding: 0.5rem;
+    gap: 0.375rem;
+  }
+  .bar button {
+    padding-inline: 0.45rem;
+  }
+}
+@container board (width < 26rem) {
+  .summary {
+    display: none;
+  }
+  .badge {
+    padding: 0.25rem;
+  }
+}
+.summary {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.summary[data-working="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.5rem;
+  background: var(--pixel-stem);
+  box-shadow:
+    inset 0 2px var(--pixel-leaf),
+    0 0 0 1px var(--mint-ink);
+}
+
+.letters {
+  display: grid;
+  gap: 1rem;
+  --link: var(--focus);
+  --card: var(--white);
+}
+.letters article {
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: 0.875rem;
+  background: var(--white);
+  min-width: 0;
+  user-select: text;
+}
+.letters article[data-from-chef="false"] {
+  background: #ffeec6;
+}
+.letters article > strong {
+  display: block;
+  color: var(--mint-ink);
+  margin-bottom: 0.375rem;
+}
+.letters article[data-from-chef="false"] > strong {
+  color: var(--tomato);
+}
+.state {
+  font-size: 0.75rem;
+  font-weight: 750;
+  color: var(--muted-foreground);
+}
+.ticket {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.875rem;
+  cursor: pointer;
+  text-align: start;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.ticket + .ticket {
+  border-top: 1px dashed var(--rule);
+}
+
+[data-nested-dialog-open]:has(.ticket) {
+  opacity: 0;
+}
+
+.ticket:hover,
+.ticket:focus-visible {
+  background-color: #ffedc2;
+}
+
+.ticket:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: 2.625rem;
+  aspect-ratio: 1;
+  background: #ffe4a7;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.375rem;
+  box-shadow: 0 2px var(--ink);
+}
+
+.ticket[data-status="running"] .state {
+  color: var(--mint-ink);
+}
+
+.ticket[data-status="waiting"] .state {
+  color: #994309;
+}
+
+.ticket[data-status="failed"] .state {
+  color: var(--tomato);
+}
+
+@container board (width > 54rem) {
+  .floor::after {
+    display: block;
+    content: "";
+    height: 4.75rem;
+    margin: 0.3rem 1rem -5.05rem;
+    background:
+      url("../art/flowers.svg") left bottom / min(14%, calc((100cqw - 49rem) / 2), 9rem) auto
+        no-repeat,
+      url("../art/flowers.svg") right bottom / min(14%, calc((100cqw - 49rem) / 2), 9rem) auto
+        no-repeat;
+    pointer-events: none;
+  }
+}
+
+.usage.usage {
+  width: min(22rem, 94vw);
+  max-height: min(24rem, 70dvh, var(--available-height));
+  overflow-y: auto;
+  padding: 0.65rem 0.85rem;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  font-size: 0.8125rem;
+}
+.usage section {
+  display: grid;
+  gap: 0.25rem;
+  border-top: 1px solid var(--rule);
+  padding-block: 0.5rem 0.15rem;
+}
+.usage section > strong {
+  color: var(--mint-ink);
+}

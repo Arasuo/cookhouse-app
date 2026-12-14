@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="864" viewBox="0 0 640 432">
+  <defs>
+    <pattern id="tiles" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path fill="#ffe9c0" d="M0 0h16v16H0zM16 16h16v16H16z"/>
+    </pattern>
+    <pattern id="awning" width="80" height="62" patternUnits="userSpaceOnUse">
+      <path d="M0 0H80V53H76V57H72V61H48V57H44V53H36V57H32V61H8V57H4V53H0Z" fill="#49283a"/>
+      <path d="M0 0H38V49H34V53H30V57H8V53H4V49H0Z" fill="#e54a34"/>
+      <path d="M40 0H78V49H74V53H70V57H48V53H44V49H40Z" fill="#ffedae"/>
+      <path d="M0 43H38V49H34V53H30V57H8V53H4V49H0Z" fill="#ba302a"/>
+      <path d="M40 43H78V49H74V53H70V57H48V53H44V49H40Z" fill="#ffc278"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="432" fill="#fff6da"/>
+  <rect width="640" height="432" fill="url(#tiles)" opacity=".42"/>
+  <path fill="#fff9e9" stroke="#542736" stroke-width="3" d="M24 24H616V394H24Z"/>
+  <rect width="640" height="62" fill="url(#awning)"/>
+  <g font-family="Helvetica Neue,Helvetica,sans-serif" text-anchor="middle">
+    <text x="320" y="113" fill="#3d2134" font-size="24" font-weight="700">Drag Cookhouse into Applications</text>
+    <path d="M268 208h75v-16h8v7h8v6h8v6h8v7h-8v6h-8v6h-8v7h-8v-16h-75z" fill="#49283a"/>
+    <path d="M272 212h75v-11l18 14-18 14v-12h-75z" fill="#e84a32"/>
+    <text x="320" y="362" fill="#5c3947" font-size="15" font-weight="500">Then open Cookhouse from your Applications folder.</text>
+  </g>
+  <path d="M0 408h640v24H0z" fill="#ce8153"/>
+  <path d="M0 408h640v4H0zM0 427h640v5H0z" fill="#55293a"/>
+  <path d="M0 412h640v7H0z" fill="#ffca76"/>
+</svg>

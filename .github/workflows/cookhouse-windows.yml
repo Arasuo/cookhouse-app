@@ -1,0 +1,134 @@
+name: Cookhouse 0.1.0 for Windows x64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      INSTALLER_NAME: Cookhouse-0.1.0-win-x64.exe
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.14.0"
+          architecture: x64
+          package-manager-cache: false
+
+      - name: Prepare the Windows native toolchain and pnpm
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          rustup target add x86_64-pc-windows-msvc
+          python -c "import sys; assert sys.version_info.major == 3"
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre -property installationPath
+          if (!$vs) { throw 'MSVC x64 and its Spectre-mitigated libraries are required.' }
+
+          npm install --prefix "$env:RUNNER_TEMP\tools" --no-audit --no-fund --no-save --package-lock=false pnpm@12.26.0
+          "$env:RUNNER_TEMP\tools\node_modules\.bin" >> $env:GITHUB_PATH
+
+      - name: Install locked desktop dependencies
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((node --version) -ne 'v26.14.0' -or (pnpm --version) -ne '12.26.0') {
+            throw 'Expected Node 26.14.0 and pnpm 12.26.0.'
+          }
+          pnpm install --frozen-lockfile --filter . --filter '@t3tools/desktop...' --filter 't3...' --filter '@t3tools/web...' --filter '@t3tools/scripts...'
+          pnpm exec vp --version
+
+      - name: Build the unsigned NSIS installer with the workspace Vite+
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          pnpm exec node scripts/build-desktop-artifact.ts --platform win --target nsis --arch x64 --build-version 0.1.0 --output-dir "$env:RUNNER_TEMP\build"
+          Move-Item "$env:RUNNER_TEMP\build\Cookhouse-win-x64.exe" "$env:RUNNER_TEMP\$env:INSTALLER_NAME"
+
+      - name: Install and verify the first-run window
+        timeout-minutes: 5
+        working-directory: scripts
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $installer = Join-Path $env:RUNNER_TEMP $env:INSTALLER_NAME
+          $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash
+          $setup = Start-Process $installer -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "NSIS exited with code $($setup.ExitCode)." }
+
+          $programs = [Environment]::GetFolderPath('Programs')
+          $shortcut = (New-Object -ComObject Shell.Application).Namespace($programs).ParseName('Cookhouse.lnk')
+          if ($shortcut.ExtendedProperty('System.AppUserModel.ID') -cne 'com.arasuo.cookhouse') {
+            throw 'Incorrect Cookhouse Start menu identity.'
+          }
+          $exe = Get-Item -LiteralPath $shortcut.GetLink.Path
+          if ($exe.Name -cne 'Cookhouse.exe' -or $exe.VersionInfo.ProductName -cne 'Cookhouse') {
+            throw 'The Start menu shortcut does not target the installed Cookhouse executable.'
+          }
+          if (Test-Path "$($exe.DirectoryName)\resources\app-update.yml") { throw 'Unexpected update feed.' }
+
+          $profileDir = Join-Path $HOME '.cookhouse-app'
+          $portFile = Join-Path $profileDir 'electron\DevToolsActivePort'
+          $app = Start-Process $exe.FullName -WorkingDirectory $exe.DirectoryName -ArgumentList '--remote-debugging-port=0', '--lang=en-US' -PassThru
+          try {
+            $deadline = [DateTime]::UtcNow.AddSeconds(60)
+            while (!(Test-Path $portFile) -or !(Get-Item $portFile).Length) {
+              if ($app.WaitForExit(250)) { throw "Cookhouse exited with code $($app.ExitCode)." }
+              if ([DateTime]::UtcNow -ge $deadline) { throw 'Cookhouse did not open its local DevTools port.' }
+            }
+            $port = [int](Get-Content $portFile -TotalCount 1)
+            @'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright-core';
+
+          const browser = await chromium.connectOverCDP('http://127.0.0.1:' + process.argv[2]);
+          try {
+            // The connecting splash can appear and close before the main window opens.
+            const context = browser.contexts()[0];
+            const ready = Promise.withResolvers();
+            const watch = page => {
+              page.getByRole('button', { name: /^(Set up later|Open kitchen)$/ })
+                .click({ trial: true, timeout: 0 })
+                .then(() => ready.resolve(page), () => {});
+            };
+            context.on('page', watch);
+            context.pages().forEach(watch);
+            setTimeout(() => ready.reject(new Error('Cookhouse first-run controls did not appear.')), 90000).unref();
+            const page = await ready.promise;
+            const state = await page.evaluate(() => window.desktopBridge.getUpdateState());
+            assert.equal(state.currentVersion, '0.1.0');
+            assert.equal(state.appArch, 'x64');
+            assert.equal(state.enabled, false);
+            assert.equal(state.status, 'disabled');
+          } finally {
+            await browser.close();
+          }
+          '@ | node --input-type=module - $port
+            $app.Refresh()
+            if ($app.HasExited -or $app.MainWindowHandle -eq [IntPtr]::Zero) { throw 'Cookhouse has no visible window.' }
+            if (!(Test-Path "$profileDir\userdata\statev2.sqlite" -PathType Leaf)) { throw 'Missing Cookhouse database.' }
+          } finally {
+            if (!$app.HasExited) { $app.Kill($true) }
+          }
+
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash -ne $sha) { throw 'Installer changed during verification.' }
+          "SHA-256 of $env:INSTALLER_NAME" >> $env:GITHUB_STEP_SUMMARY
+          "" >> $env:GITHUB_STEP_SUMMARY
+          "    $sha" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload only the verified installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/${{ env.INSTALLER_NAME }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 1

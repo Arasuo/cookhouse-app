@@ -1,0 +1,108 @@
+.answer {
+  font-size: 1.25rem;
+  color: var(--mint-ink);
+}
+
+.inputs,
+.original pre,
+.scroll {
+  min-width: 0;
+  max-height: 18rem;
+  overflow: auto;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.scroll {
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--white);
+}
+
+.scroll:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.scroll table {
+  width: 100%;
+  text-align: end;
+}
+
+.scroll th,
+.scroll td {
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
+}
+
+.scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.scroll .group {
+  position: sticky;
+  inset-inline-start: 0;
+  text-align: start;
+}
+
+.group bdi {
+  display: block;
+  width: max-content;
+  min-width: min(6rem, 30vw);
+  max-width: min(12rem, 30vw);
+  white-space: pre-wrap;
+}
+
+/* The full grouping column is also shown above the table. Keep tall headers from hiding the rows. */
+.scroll thead .group bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scroll thead th:first-child {
+  z-index: 1;
+}
+
+.scroll tbody th {
+  background: var(--white);
+}
+
+.scroll tbody tr + tr {
+  border-top: 1px solid var(--rule);
+}
+
+.original {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.original summary {
+  padding-block: 0.25rem;
+}
+
+.original dt {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.original pre {
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+
+@media (max-width: 32rem) {
+  .group bdi {
+    min-width: min(4rem, 22vw);
+    overflow-wrap: anywhere;
+  }
+
+  .scroll th,
+  .scroll td {
+    padding-inline: 0.5rem;
+  }
+}

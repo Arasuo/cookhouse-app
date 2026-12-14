@@ -1,0 +1,137 @@
+.welcome,
+.requests,
+.service {
+  composes: workspace from "../ui/kitchen.module.css";
+  --contrast-foreground: var(--ink);
+  --contrast-muted-foreground: var(--muted-foreground);
+  --contrast-placeholder: var(--muted-foreground);
+  --contrast-secondary-label: var(--muted-foreground);
+  --contrast-icon-muted: var(--muted-foreground);
+  --message-action: var(--tomato);
+  --message-action-hover: #ab3026;
+  --message-action-foreground: var(--white);
+  --border: var(--rule);
+  --accent: #f9e5bc;
+  --accent-foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --surface-raised: var(--white);
+  position: relative;
+  min-height: 0;
+  height: auto;
+}
+
+.welcome {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.welcome > div {
+  flex: none;
+  margin-block: auto;
+  padding-block: clamp(1.25rem, 3svh, 2.5rem);
+}
+
+.welcome [data-chat-composer-stack],
+.empty {
+  width: min(100%, clamp(33rem, calc(235svh - 57rem), 49rem));
+  margin-inline: auto;
+}
+
+.empty {
+  padding-inline: 1.5rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.5svh, 1.75rem);
+  margin-bottom: clamp(1.25rem, 3svh, 2rem);
+}
+
+.requests {
+  --warning: #984507;
+  background-image: none;
+}
+
+.requests:empty {
+  display: none;
+}
+
+.requests:not(:empty) {
+  margin-bottom: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+.service {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 20;
+  max-height: 90%;
+  overflow-y: auto;
+  pointer-events: none;
+  background: transparent;
+  padding-top: 0.75rem;
+}
+
+.service > div {
+  flex: none;
+}
+
+.service [data-chat-composer-stack] {
+  max-width: min(46rem, var(--chat-content-max-width));
+}
+
+.service [data-chat-composer-stack] [data-slot="composer-host"] {
+  box-shadow:
+    0 3px var(--ink),
+    0 6px #eec585,
+    0 8px 20px #40243855;
+}
+
+@container composer-surface (width >= 36rem) {
+  .service [data-kitchen-bar] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: center;
+    min-height: 3.25rem;
+  }
+
+  .service [data-kitchen-bar] [data-chat-composer-body] {
+    min-width: 0;
+    padding-block: 0.875rem;
+    padding-inline-end: 0.25rem;
+  }
+
+  .service [data-kitchen-bar] [data-chat-composer-footer] {
+    padding-block: 0.5rem;
+  }
+}
+
+.welcome [data-slot="composer-shell"],
+.service [data-slot="composer-shell"] {
+  --chat-composer-glass-surface: var(--white);
+  --chat-composer-contrast-outline: transparent;
+  --glass-opacity: 1;
+}
+
+.welcome [data-slot="composer-host"],
+.service [data-slot="composer-host"] {
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  box-shadow:
+    0 3px var(--ink),
+    0 6px #eec585;
+  background: var(--white);
+}
+
+.welcome [data-slot="composer-host"]:focus-within {
+  border-color: var(--focus);
+  box-shadow:
+    0 3px var(--focus),
+    0 6px #c6dcaf;
+}

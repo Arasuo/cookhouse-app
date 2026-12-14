@@ -1,0 +1,17 @@
+.welcome {
+  --ink: #422b31;
+  --white: #fffdf4;
+  --focus: #10776d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 0.75rem;
+  color: var(--ink);
+}
+
+.welcome h1 {
+  font-family: var(--cookhouse-pixel, monospace);
+  font-size: clamp(1.125rem, min(4svh, 4.2vw), 1.625rem);
+  font-weight: 700;
+}

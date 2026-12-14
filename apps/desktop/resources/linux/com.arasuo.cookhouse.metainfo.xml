@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.arasuo.cookhouse</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Cookhouse</name>
+  <summary>Desktop GUI for coding agents</summary>
+  <developer id="com.arasuo">
+    <name>Arasuo</name>
+  </developer>
+  <description>
+    <p>
+      Cookhouse is an open-source desktop app for coding agents. Work with your
+      existing agent subscriptions, review code changes, and run commands in
+      your projects.
+    </p>
+  </description>
+  <launchable type="desktop-id">cookhouse.desktop</launchable>
+  <icon type="stock">cookhouse</icon>
+  <provides>
+    <binary>cookhouse</binary>
+  </provides>
+  <categories>
+    <category>Development</category>
+  </categories>
+  <url type="homepage">https://github.com/Arasuo/cookhouse-app</url>
+  <url type="bugtracker">https://github.com/Arasuo/cookhouse-app/issues</url>
+  <url type="vcs-browser">https://github.com/Arasuo/cookhouse-app</url>
+</component>

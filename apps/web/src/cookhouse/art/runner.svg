@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 55" width="200" height="55" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="hem" patternUnits="userSpaceOnUse" width="12" height="6">
+      <path fill="#f6bb62" d="M3 2h2V1h2V0h2v1h2v1h1v2h-2v1H8v1H6V5H4V4H2V2z"/>
+      <path fill="#a34538" d="M5 2h4v2H5z"/>
+      <path fill="#fff3c2" d="M0 2h1v2H0zM6 2h2v2H6z"/>
+    </pattern>
+    <pattern id="fringe" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#fff0aa" d="M0 0h4v2H0z"/>
+      <path fill="#b75a34" d="M0 2h4v1H0z"/>
+    </pattern>
+  </defs>
+  <path fill="#a55538" opacity=".55" d="M1 3h198v52H1z"/>
+  <path fill="url(#fringe)" d="M0 1h200v52H0z"/>
+  <path fill="#863d39" d="M3 0h194v54H3z"/>
+  <path fill="#ce4b38" d="M4 1h192v51H4z"/>
+  <path fill="#ffd481" d="M5 1h190v1H5zM5 51h190v1H5zM5 2h1v49H5zM194 2h1v49h-1z"/>
+  <path fill="url(#hem)" d="M7 3h186v4H7zM7 46h186v5H7z"/>
+  <path fill="#8d3739" d="M7 7h186v39H7z"/>
+</svg>

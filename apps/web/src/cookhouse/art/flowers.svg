@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="48" viewBox="0 0 94 48" shape-rendering="crispEdges">
+  <defs>
+    <g id="leaf">
+      <path fill="#423849" d="M0 0h7v2h5v3h3v3h2v7h-7v-2H6v-2H3V8H1V4H0z"/>
+      <path fill="#508a48" d="M2 2h5v1h4v3h3v3h2v5h-5v-2H7v-2H4V7H2z"/>
+      <path fill="#accc55" d="M2 2h4v1h4v2H5v2H3V5H2zM6 6h3v2h2v2H9V9H7z"/>
+    </g>
+    <g id="bloom">
+      <path fill="#753343" d="M-3 -7h6v3h3v2h2v5H5v3H2v2h-5V6h-3V3h-2v-5h2v-2h3z"/>
+      <path fill="currentColor" d="M-2 -6h4v4h2v-1h2v5H3v3H1v1h-3V4h-3V2h-2v-3h2v-2h3z"/>
+      <path fill="#fff8c7" d="M-1 -5h2v2h-2zM-5 -1h2v2h-2z"/>
+      <path fill="#b34429" d="M-2 -2h4v5h-4z"/>
+      <path fill="#ffd840" d="M-2 -2h4v3h-4z"/>
+    </g>
+  </defs>
+  <path fill="#a85b43" opacity=".52" d="M7 39h79v5H73v2H18v-2H7z"/>
+  <path fill="#593244" d="M12 25h70v6h-3v11H15V31h-3z"/>
+  <path fill="#b34932" d="M16 29h61v11H16z"/>
+  <path fill="#eb743a" d="M17 34h12v5H17zM31 34h30v5H31zM63 34h12v5H63z"/>
+  <path fill="#ffb755" d="M14 27h66v4H14zM18 35h9v1h-9zM32 35h16v1H32zM64 35h8v1h-8z"/>
+  <path fill="#fff0a9" d="M14 27h66v1H14z"/>
+  <path fill="#3f6d40" d="M14 21h6v-6h9v4h8v-6h15v7h16v-2h10v8H14z"/>
+  <use href="#leaf" x="3" y="13"/>
+  <use href="#leaf" x="15" y="6"/>
+  <use href="#leaf" transform="translate(50 6) scale(-1 1)"/>
+  <use href="#leaf" transform="translate(90 13) scale(-1 1)"/>
+  <use href="#leaf" transform="translate(76 6) scale(-1 1)"/>
+  <use href="#leaf" x="42" y="13"/>
+  <use href="#bloom" x="19" y="22" color="#fff3c6"/>
+  <use href="#bloom" x="32" y="12" color="#f55349"/>
+  <use href="#bloom" x="54" y="10" color="#fff6d1"/>
+  <use href="#bloom" x="69" y="21" color="#ff9054"/>
+  <use href="#leaf" transform="translate(19 24) scale(-.8 .8)"/>
+  <use href="#leaf" transform="translate(28 21) scale(.85 .85)"/>
+  <use href="#leaf" transform="translate(71 24) scale(.8 .75)"/>
+  <use href="#bloom" x="42" y="24" color="#ff9054"/>
+</svg>
