@@ -26,7 +26,7 @@ Stop if your computer reports malware or damage. Leave your security protections
 
 > Build a cozy reading tracker called Bookshelf. Let me add books, move them from Want to read to Finished, and set a yearly goal. Save everything locally and make sure the buttons work.
 
-Cookhouse is free to download. Your AI provider's limits and charges still apply. Other providers can require extra setup. Your assistant may send prompts, project files and tool results to your provider and can change files you give it access to. Read approval requests before accepting them. Start with a fresh workspace and keep personal information and keys out of prompts.
+Cookhouse is free to download. Your AI provider's limits and charges still apply. Other providers can require extra setup. Your assistant may send prompts, project files and tool results to your provider and can change files you give it access to. On a new installation, **Auto-accept edits** lets Codex update your workspace without asking about each edit. You can change this from the permission control below your idea. Read approval requests before accepting them. Start with a fresh workspace and keep personal information and keys out of prompts.
 
 ## Use the kitchen
 

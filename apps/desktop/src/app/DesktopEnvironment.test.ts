@@ -66,6 +66,17 @@ describe("DesktopEnvironment", () => {
       }).pipe(Layer.provide(DesktopConfig.layerTest(env)));
       const environment = yield* DesktopEnvironment.DesktopEnvironment.pipe(Effect.provide(layer));
       assert.equal(environment.stateDir, path.join(home, ".cookhouse-app", "userdata"));
+      assert.deepEqual(JSON.parse(yield* fs.readFileString(environment.serverSettingsPath)), {
+        defaultRuntimeMode: "auto-accept-edits",
+      });
+      const saved = '{"defaultRuntimeMode":"approval-required","telemetryEnabled":false}';
+      yield* fs.writeFileString(environment.serverSettingsPath, saved);
+      Cookhouse.preparePackagedLaunch(home, env);
+      assert.equal(yield* fs.readFileString(environment.serverSettingsPath), saved);
+      yield* fs.remove(environment.serverSettingsPath);
+      yield* fs.writeFileString(path.join(environment.stateDir, "statev2.sqlite"), "existing");
+      Cookhouse.preparePackagedLaunch(home, env);
+      assert.isFalse(yield* fs.exists(environment.serverSettingsPath));
       assert.isTrue(yield* fs.exists(environment.appDataDirectory));
       assert.isFalse(yield* fs.exists(path.join(home, ".t3")));
       assert.equal(environment.appUserModelId, "com.arasuo.cookhouse");

@@ -36,4 +36,16 @@ export function preparePackagedLaunch(home: string, env: NodeJS.ProcessEnv) {
   if (file && (file.isSymbolicLink() || file.nlink > 1)) {
     throw new Error(`Cookhouse cannot use a linked database at ${database}.`);
   }
+  if (!file) {
+    // Two first launches can race before Electron takes its lock. Never replace existing settings.
+    try {
+      NodeFS.writeFileSync(
+        NodePath.join(stateDir, "settings.json"),
+        '{"defaultRuntimeMode":"auto-accept-edits"}\n',
+        { flag: "wx", mode: 0o600 },
+      );
+    } catch (error) {
+      if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error;
+    }
+  }
 }

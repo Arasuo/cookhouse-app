@@ -4,7 +4,7 @@
 
 Describe an app in your own words. Watch a team of pixel chefs design, build and test it. Click any chef to see their assignment, then tell the head chef what you want to change.
 
-**[Download the desktop beta](https://github.com/Arasuo/cookhouse-app/releases/latest)** · [First project guide](docs/user/cookhouse.md) · [Contribute](CONTRIBUTING.md)
+**[Download the desktop beta](https://github.com/Arasuo/cookhouse-app/releases/latest)** · [Website](https://getcookhouse.vercel.app/) · [First project guide](docs/user/cookhouse.md) · [Contribute](CONTRIBUTING.md)
 
 Cookhouse is an unofficial, independent fork of [T3 Code](https://github.com/pingdotgg/t3code/tree/b47ebe97a98920514570ba661fb1d92960a2efea). T3 Tools, Inc. has no affiliation with Cookhouse and does not endorse or maintain it.
 
@@ -24,7 +24,7 @@ You need internet access and a provider account. You can start with **No project
 
 ## What happens to my work?
 
-The app stores its profile separately from T3 Code. Agents can read and change files with the permissions you grant. Prompts, tool results and project context may go to your chosen AI provider. Start with a fresh project and keep secrets out of prompts.
+The app stores its profile separately from T3 Code. New desktop profiles use **Auto-accept edits**. Codex can change workspace files without asking for each edit. Review any requests for broader access. Prompts, tool results and project context may go to your chosen AI provider. Start with a fresh project and keep secrets out of prompts.
 
 Cookhouse is free. Your provider's charges and limits still apply. The head chef can use multiple agents for a larger project and handle smaller changes alone. Each active agent can use some of your allowance. Waiting chefs are placeholders.
 
