@@ -20,7 +20,7 @@ Cookhouse is an unofficial, independent fork of [T3 Code](https://github.com/pin
 
 You need internet access and a provider account. You can start with **No project** without installing T3 Code or typing terminal commands. Creating a new Git repository or using another provider may require extra tools.
 
-**Early beta.** The Mac app has no Apple Developer ID signature or notarization. The Windows installer lacks a verified publisher signature. Your system may warn or block you. Read the [installation guide](docs/user/cookhouse.md) and download only from this project's releases. Updates are manual.
+**Early beta.** Both Mac installers are signed with Developer ID and notarized by Apple. Windows may warn about or block the unsigned Windows installer. Read the [installation guide](docs/user/cookhouse.md) and download only from this project's releases. Updates are manual.
 
 ## What happens to my work?
 

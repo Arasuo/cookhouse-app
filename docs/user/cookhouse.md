@@ -10,9 +10,9 @@ Download the installer for your computer from [Cookhouse releases](https://githu
 
 ### If your computer shows a warning
 
-This early beta has no Apple Developer ID signature, Apple notarization or verified Windows publisher. Download only from the [Cookhouse release page](https://github.com/Arasuo/cookhouse-app/releases/latest). If you are unsure about a file, wait for a signed release.
+Download only from the [Cookhouse release page](https://github.com/Arasuo/cookhouse-app/releases/latest).
 
-- **Mac** — If macOS says the developer cannot be verified, first check where you downloaded the app. If you trust this copy, [Apple’s guide](https://support.apple.com/en-us/102445) explains the per-app **System Settings → Privacy & Security → Open Anyway** option after an attempted launch.
+- **Mac** — Both Mac installers are signed with Developer ID and notarized by Apple starting with version 0.1.1. If you downloaded the original beta, quit Cookhouse, open the latest disk image and drag Cookhouse into Applications. Choose **Replace**, then open Cookhouse from Applications. If a warning persists, see [Apple’s guide](https://support.apple.com/en-us/102445).
 - **Windows** — Read [Microsoft’s guidance on unsigned apps](https://support.microsoft.com/en-us/windows/privacy/about-unsigned-apps). Your computer may block the installer. Follow your organization’s policy on managed devices.
 
 Stop if your computer reports malware or damage. Leave your security protections on. Cookhouse never needs a password or keychain reset.
