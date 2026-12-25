@@ -4,9 +4,55 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
+  # The desktop, server and web bundles are plain JavaScript, so a Linux runner builds them
+  # while the Windows job sets up.
+  bundles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.14.0"
+          package-manager-cache: false
+
+      - name: Install locked desktop dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund --no-save --package-lock=false pnpm@12.26.0
+          export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+          pnpm install --frozen-lockfile --filter . --filter '@t3tools/desktop...' --filter 't3...' --filter '@t3tools/web...' --filter '@t3tools/scripts...'
+
+      # Matches buildDesktopBundles in scripts/build-desktop-artifact.ts.
+      - name: Build the desktop, server and web bundles
+        env:
+          APP_VERSION: 0.1.0
+          COOKHOUSE_DESKTOP_RELEASE: "1"
+        run: |
+          pnpm exec node scripts/update-release-package-versions.ts "$APP_VERSION"
+          pnpm exec vp run build:desktop:bundle
+
+      # Packaging drops every source map, but first reads the server's to check for inlined packages.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: js-bundles
+          path: |
+            apps/server/dist
+            apps/desktop/dist-electron
+            !apps/server/dist/client/**/*.map
+            !apps/desktop/dist-electron/**/*.map
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
   installer:
     runs-on: windows-2025
     timeout-minutes: 60
@@ -47,12 +93,29 @@ jobs:
           pnpm install --frozen-lockfile --filter . --filter '@t3tools/desktop...' --filter 't3...' --filter '@t3tools/web...' --filter '@t3tools/scripts...'
           pnpm exec vp --version
 
+      # Polls instead of using `needs`, so the setup above overlaps the bundle build.
+      - name: Fetch the bundles from the Linux job
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          do {
+            $job = gh api "$env:RUN/attempts/$env:GITHUB_RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.name == "bundles") | .conclusion // "pending"'
+            if ($LASTEXITCODE -ne 0 -or !$job) { $job = 'pending' }
+            if ($job -eq 'pending') { Start-Sleep -Seconds 3 }
+          } while ($job -eq 'pending')
+          if ($job -ne 'success') { throw "The bundles job ended with '$job'." }
+
+          $PSNativeCommandUseErrorActionPreference = $true
+          gh run download $env:GITHUB_RUN_ID --repo $env:GITHUB_REPOSITORY --name js-bundles --dir apps
+
       - name: Build the unsigned NSIS installer with the workspace Vite+
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          pnpm exec node scripts/build-desktop-artifact.ts --platform win --target nsis --arch x64 --build-version 0.1.0 --output-dir "$env:RUNNER_TEMP\build"
+          pnpm exec node scripts/build-desktop-artifact.ts --platform win --target nsis --arch x64 --build-version 0.1.0 --skip-build --output-dir "$env:RUNNER_TEMP\build"
           Move-Item "$env:RUNNER_TEMP\build\Cookhouse-win-x64.exe" "$env:RUNNER_TEMP\$env:INSTALLER_NAME"
 
       - name: Install and verify the first-run window
