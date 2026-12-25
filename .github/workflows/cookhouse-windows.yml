@@ -50,6 +50,8 @@ jobs:
       - name: Build the unsigned NSIS installer with the workspace Vite+
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          # Level 9 compresses about 4x slower to make the installer about 7% smaller.
+          ELECTRON_BUILDER_COMPRESSION_LEVEL: "3"
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           pnpm exec node scripts/build-desktop-artifact.ts --platform win --target nsis --arch x64 --build-version 0.1.0 --output-dir "$env:RUNNER_TEMP\build"
